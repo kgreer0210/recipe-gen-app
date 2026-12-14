@@ -1,28 +1,5 @@
 # Agent Instructions
 
-## Landing the Plane (Session Completion)
-
-**When ending a work session**, you MUST complete ALL steps below. Work is NOT complete until `git push` succeeds.
-
-**MANDATORY WORKFLOW:**
-
-1. **Run quality gates** (if code changed) - Tests, linters, builds
-2. **PUSH TO REMOTE** - This is MANDATORY:
-   ```bash
-   git pull --rebase
-   git push
-   git status  # MUST show "up to date with origin"
-   ```
-3. **Clean up** - Clear stashes, prune remote branches
-4. **Verify** - All changes committed AND pushed
-5. **Hand off** - Provide context for next session
-
-**CRITICAL RULES:**
-- Work is NOT complete until `git push` succeeds
-- NEVER stop before pushing - that leaves work stranded locally
-- NEVER say "ready to push when you are" - YOU must push
-- If push fails, resolve and retry until it succeeds
-
 ## Cursor Cloud specific instructions
 
 This repo is a single Next.js 16 web app (Mise AI). The schema is tracked in `supabase/` (migrations and a fake `seed.sql`); see `docs/supabase-migrations.md`. Agents must use a non-production Supabase target: a local stack (needs Docker) or a hosted preview branch, never production. OpenRouter is an external HTTPS API, not a process to start. Mise AI is a private, invite-only app with no payments: there is no Stripe, and accounts come only from Supabase dashboard invites (see `docs/auth-email-confirmation.md`).
