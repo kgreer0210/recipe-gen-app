@@ -4,5 +4,6 @@
     "deploymentEnabled": {
       "dependabot/**": false
     }
-  }
+  },
+  "ignoreCommand": "case \"$VERCEL_GIT_COMMIT_REF\" in dependabot/*) echo 'Skipping Vercel build on a Dependabot branch'; exit 0;; *) exit 1;; esac"
 }
